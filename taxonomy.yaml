@@ -15,7 +15,8 @@
 # - Les formes féminines pleines ne sont PAS ramenées au masculin : écrire les
 #   deux formes (ex. 'developpeu(r|se)', 'ingenieure?', 'chef(·?fe)?',
 #   'technicien(·?ne)?'). La normalisation ne retire le point médian que dans
-#   "·e", "·es" et, après "eur", dans "·se", "·euse", "·rice", "·ice".
+#   "·e", "·es" et, après "eur", dans "·se", "·euse", "·rice", "·ice" ; elle
+#   garde le point de "technicien.ne" : écrire 'technicien([·.]?ne)?' (v4).
 # - Pour une apostrophe, utiliser "." (ex. 'ingenieur d.affaires').
 # - Les caractères + # . / - sont conservés par la normalisation.
 # - Rôles : le motif `title.include` qui matche avec la `priority` la plus
@@ -25,8 +26,8 @@
 #   l'historique. Les `id` sont stables et ne sont jamais renommés.
 # =============================================================================
 
-version: 3
-updated: 2026-10-03
+version: 4
+updated: 2026-12-01
 
 # -----------------------------------------------------------------------------
 # Filet de collecte France Travail (codes ROME 4.0)
@@ -569,7 +570,7 @@ roles:
         - '\badministrat(eur|rice) (systemes?|reseaux?|bases? de donnees|serveurs?)\b'
         - '\b(sys)?admin\b'
         - '\bingenieure? (systemes?|reseaux?)\b'
-        - '\btechnicien(·?ne)? (systemes?|reseaux?)\b'
+        - '\btechnicien([·.]?ne)? (systemes?|reseaux?)\b'
         - '\bdba\b'
 
   - id: support_it
@@ -581,7 +582,8 @@ roles:
         - '\bsupport\b'
         - '\bhelpdesk\b'
         - '\bhelp desk\b'
-        - '\btechnicien(·?ne)? (informatique|de proximite|d.exploitation)\b'
+        - '\btechnicien([·.]?ne)? (informatique|de proximite|d.exploitation|de maintenance informatique)\b'
+        - '\bgestionnaire (de )?parcs? informatiques?\b'
         - '\bexploitation\b'
 
   # ---------------------------------------------------------------- g1
@@ -593,7 +595,7 @@ roles:
       include:
         - '\btech(nical)? lead\b'
         - '\blead (dev|developer|developpeu(r|se)|engineer|tech)\b'
-        - '\barchitecte (logiciel|applicatif|technique|solutions?|si|d.entreprise)\b'
+        - '\barchitecte (logiciels?|software|applicatif|technique|solutions?|si|d.entreprise)\b'
         - '\b(software|solutions?|enterprise) architect\b'
         - '\b(staff|principal)\b.*\b(engineer|developer|ingenieure?)\b'
         - '\bresponsable technique\b'
@@ -666,6 +668,7 @@ roles:
         - '\banalyste[ -]programmeu(r|se)\b'
         - '\bconcept(eur|rice)[ -]developpeu(r|se)\b'
         - '\bbackend engineer\b'
+        - '\b(ingenieure?|developpeu(r|se)|developer)\b.*\blogiciels? (embarques?|temps reel)\b'
 
   - id: dev_web
     group: g1_dev
@@ -784,7 +787,9 @@ signals:
 # complète (France Travail), cf. SPEC.md §6.6.
 # Ambiguïtés connues traitées par des motifs stricts : Go, R, C, Vue (mot
 # français), Tableau (mot français), Spring (nom d'un cabinet), Claude
-# (prénom), Cursor (curseurs SQL), MCP (ancienne certification Microsoft).
+# (prénom), Cursor (curseurs SQL), MCP (ancienne certification Microsoft :
+# « MCP » seul ne compte que dans la même phrase qu'un terme d'agents ou de
+# LLM, à 80 caractères au plus, v4).
 technology_families:
   - { id: langages, label: Langages }
   - { id: web, label: Frameworks web }
@@ -850,7 +855,7 @@ technologies:
   - { id: rag, family: llm_agents, label: RAG, patterns: ['\brag\b', '\bretrieval[ -]augmented\b'] }
   - { id: graphrag, family: llm_agents, label: GraphRAG, patterns: ['\bgraph ?rag\b'] }
   - { id: agents, family: llm_agents, label: Agents / agentique, patterns: ['\bagenti(c|que)s?\b', '\bagents? (ia|autonomes?|intelligents?)\b', '\bai agents?\b', '\bmulti[ -]?agents?\b'] }
-  - { id: mcp, family: llm_agents, label: MCP, patterns: ['\bmodel context protocol\b', '\bmcp (server|servers|serveur|serveurs)\b', '\bserveurs? mcp\b', '\bprotocole mcp\b'] }
+  - { id: mcp, family: llm_agents, label: MCP, patterns: ['\bmodel context protocol\b', '\bmcp (server|servers|serveur|serveurs)\b', '\bserveurs? mcp\b', '\bprotocole mcp\b', '\b(agents?|agentiques?|agentic|llms?|rag|a2a|langchain|langgraph|function calling|tool calling)\b[^.;!?]{0,80}\bmcp\b', '\bmcp\b[^.;!?]{0,80}\b(agents?|agentiques?|agentic|llms?|rag|a2a|langchain|langgraph|function calling|tool calling)\b'] }
   - { id: langchain, family: llm_agents, label: LangChain, patterns: ['\blangchain\b'] }
   - { id: langgraph, family: llm_agents, label: LangGraph, patterns: ['\blanggraph\b'] }
   - { id: llamaindex, family: llm_agents, label: LlamaIndex, patterns: ['\bllama[ -]?index\b'] }
@@ -891,6 +896,7 @@ technologies:
   - { id: gradient_boosting, family: ml, label: XGBoost / LightGBM, patterns: ['\bxgboost\b', '\blightgbm\b', '\bcatboost\b'] }
   - { id: mlflow, family: ml, label: MLflow, patterns: ['\bmlflow\b'] }
   - { id: kubeflow, family: ml, label: Kubeflow, patterns: ['\bkubeflow\b'] }
+  - { id: mlops, family: ml, label: MLOps, patterns: ['\bml ?ops\b'] }
   - { id: computer_vision, family: ml, label: Vision par ordinateur, patterns: ['\bcomputer vision\b', '\bvision par ordinateur\b', '\bopencv\b'] }
   - { id: nlp, family: ml, label: NLP, patterns: ['\bnlp\b', '\btraitement (automatique )?du langage\b'] }
 
@@ -921,6 +927,7 @@ technologies:
   - { id: kubernetes, family: cloud_infra, label: Kubernetes, patterns: ['\bkubernetes\b', '\bk8s\b'] }
   - { id: docker, family: cloud_infra, label: Docker, patterns: ['\bdocker\b'] }
   - { id: terraform, family: cloud_infra, label: Terraform, patterns: ['\bterraform\b'] }
+  - { id: gitlab, family: cloud_infra, label: GitLab, patterns: ['\bgitlab\b'] }
   - { id: gpu_cuda, family: cloud_infra, label: GPU / CUDA, patterns: ['\bcuda\b', '\bgpus?\b'] }
 
   # --- automation

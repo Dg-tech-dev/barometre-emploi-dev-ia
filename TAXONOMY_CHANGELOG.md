@@ -10,6 +10,76 @@ Toute modification de [`taxonomy.yaml`](taxonomy.yaml) incrémente `version`, me
 
 Un `id` n'est jamais supprimé ni renommé : un rôle abandonné passe en `status: deprecated`.
 
+## v4 — 2026-12-01
+
+Revue mensuelle de 2026-11. L'export du mois compte 3 974 offres créées en novembre, dont
+2 138 classées (53,8 %). Novembre est marqué « partiel », comme les trois mois qui servent de
+comparaison : août et septembre ont été reconstitués à partir des seules offres encore ouvertes
+au premier run. Les hausses apparentes des termes et des rôles (souvent du simple au double)
+viennent surtout de cette base incomplète. Aucun rôle n'est ajouté ni passé en `deprecated`,
+aucun id n'est supprimé ni renommé : cette version corrige des motifs et ajoute deux
+technologies.
+
+**Architectes : pluriel et mot anglais.** Le motif `architecte (logiciel|…)` de
+`tech_lead_architecte` ne reconnaissait ni le pluriel ni « software ». Non classés en
+novembre : « Architecte logiciels embarqués » (n = 11) et « Architecte software » (n = 5). Le
+motif devient `architecte (logiciels?|software|…)`.
+
+**Ingénieurs logiciels embarqués et temps réel.** Nouveau motif de `software_engineer` : un
+ingénieur ou un développeur dont l'intitulé cite des logiciels embarqués ou temps réel. Non
+classés en novembre : « Ingénieur en systèmes embarqués et logiciels temps réel » (n = 7) et
+« Ingénieur conseil technique réalisation logiciels embarqués » (n = 4). « Développeur/se
+logiciel embarqué » passe de `dev_generic` à `software_engineer`, dans le même groupe. Un
+intitulé sans ingénieur ni développeur, comme « Chef de projet logiciel embarqué », reste non
+classé.
+
+**Support informatique (périmètre élargi).** `support_it` reconnaît désormais « technicien de
+maintenance informatique » (n = 9, « Technicien(ne) de maintenance informatique
+itinérant(e) »), « gestionnaire de parc informatique » (n = 9) et la forme « technicien.ne »
+(n = 3, « Technicien.ne informatique »), que la normalisation garde telle quelle. La même forme
+est acceptée dans le motif « technicien réseaux » de `admin_sys_reseau`, et la convention est
+notée en tête de `taxonomy.yaml`.
+
+**Technologies.**
+
+- `mlops` (famille Machine learning) : « MLOps » est cité dans 87 offres du mois, sans
+  technologie correspondante.
+- `gitlab` (famille Cloud & infra) : « GitLab » est cité dans 128 offres.
+- `mcp` : « MCP » apparaît dans 69 offres, mais 27 seulement étaient comptées. Le motif était
+  strict parce que « MCP » est aussi le sigle de l'ancienne certification Microsoft Certified
+  Professional ([retirée en 2021](https://learn.microsoft.com/en-ca/certifications/posts/mcsa-mcsd-mcse-certifications-retire-with-continued-investment-to-role-based-certifications)).
+  « MCP » seul compte désormais quand il est dans la même phrase qu'un terme d'agents ou de
+  LLM (agents, agentique, LLM, RAG, A2A, LangChain, LangGraph, function ou tool calling), à
+  80 caractères au plus. Les offres françaises qui demandent MCP le citent en effet avec les
+  agents IA et les API de LLM ([exemples sur Free-Work](https://www.free-work.com/fr/tech-it/jobs/mcp)).
+
+**Cas de test.** Dix intitulés ajoutés à [`tests/fixtures/titles.json`](tests/fixtures/titles.json)
+(source « taxonomie v4 — revue mensuelle de 2026-11 »), un par motif ajouté ou modifié, dont un
+cas négatif : « Chef de projet logiciel embarqué » reste non classé. Les motifs de technologies
+ont été vérifiés sur des phrases types : « Python, LangGraph, MCP » et « MCP, A2A et agents
+autonomes » donnent `mcp`, « Certifications Microsoft (MCP, MCSA) » ne donne rien ; les tests
+existants sur MCP passent toujours.
+
+**Écarté ce mois-ci.**
+
+- Business analysts (au moins 67 offres non classées, par exemple « Business Analyst AMOA
+  assurance et prévoyance ») et directeurs ou responsables des systèmes d'information (au
+  moins 52) : métiers informatiques, mais hors du périmètre dev, data et IA, et qu'aucun rôle
+  ne couvre. Les ajouter au périmètre élargi serait un choix de périmètre, pas une correction.
+- Intitulés hors informatique : programmation de machines-outils, BTP, réseaux de franchise,
+  chefs d'équipe de production.
+- Intitulés sous le seuil de 10 offres : « Architecte intelligence artificielle » (7),
+  « Ingénieur software craftsmanship Java / Spring » (6), « Responsable data » (5), « Manager
+  offres data & IA » (5). À revoir le mois prochain.
+- Autres technologies candidates : VMware (182), SAP (214) ou PowerShell (117) relèvent surtout
+  de l'infrastructure et des ERP ; les sigles génériques (SI, CI/CD, API, DSI) ne sont pas des
+  technologies.
+- Confusions entre rôles : aucune paire ne révèle un motif trop large. La plus fréquente,
+  `software_engineer` avec `dev_generic` (44), est attendue.
+- Points laissés ouverts en v3 : « Ingénieur d'étude informatique » n'apparaît pas parmi les
+  100 intitulés non classés les plus fréquents (2 offres au plus). Les codes M1813, M1814 et
+  M1815 ne sont pas collectés : l'export ne permet pas de les mesurer.
+
 ## v3 — 2026-10-03
 
 Correction du filet de collecte France Travail (`rome_codes`) : la liste des codes M18 du

@@ -174,7 +174,9 @@ Correction du filet de collecte.
   it('reprend chaque version du dépôt dans le tableau et dans le détail, sans le préambule', () => {
     const html = build(page('journal'));
     const versions = parseChangelog(readFileSync(join(ROOT, 'TAXONOMY_CHANGELOG.md'), 'utf8'));
-    expect(versions.map((v) => v.version)).toEqual([3, 2, 1]);
+    // Versions de la plus récente à la plus ancienne, jusqu'à la v1 (la revue mensuelle en ajoute).
+    expect(versions.map((v) => v.version)).toEqual(Array.from({ length: versions.length }, (_, i) => versions.length - i));
+    expect(versions.at(-1)?.version).toBe(1);
     for (const v of versions) {
       expect(html).toContain(`<tr data-version="${v.version}" data-date="${v.date}"><th scope="row"><a href="#v${v.version}">v${v.version}</a></th>`);
       expect(html).toContain(`<h3 id="v${v.version}">Version ${v.version} · `);
