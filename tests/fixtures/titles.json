@@ -558,5 +558,65 @@
     "title": "Business Développeuse SaaS",
     "role": "commercial_tech",
     "group": "g9_elargi"
+  },
+  {
+    "source": "taxonomie v4 — revue mensuelle de 2026-11",
+    "title": "Architecte logiciels embarqués (H/F)",
+    "role": "tech_lead_architecte",
+    "group": "g1_dev"
+  },
+  {
+    "source": "taxonomie v4 — revue mensuelle de 2026-11",
+    "title": "Architecte software (H/F)",
+    "role": "tech_lead_architecte",
+    "group": "g1_dev"
+  },
+  {
+    "source": "taxonomie v4 — revue mensuelle de 2026-11",
+    "title": "Ingénieur en Systèmes Embarqués et Logiciels Temps Réel (H/F)",
+    "role": "software_engineer",
+    "group": "g1_dev"
+  },
+  {
+    "source": "taxonomie v4 — revue mensuelle de 2026-11",
+    "title": "Ingénieur Conseil Technique Réalisation Logiciels Embarqués (H/F)",
+    "role": "software_engineer",
+    "group": "g1_dev"
+  },
+  {
+    "source": "taxonomie v4 — revue mensuelle de 2026-11",
+    "title": "Développeur/se logiciel embarqué - C++",
+    "role": "software_engineer",
+    "group": "g1_dev"
+  },
+  {
+    "source": "taxonomie v4 — revue mensuelle de 2026-11",
+    "title": "Chef de projet logiciel embarqué (H/F)",
+    "role": "non_classe",
+    "group": "non_classe"
+  },
+  {
+    "source": "taxonomie v4 — revue mensuelle de 2026-11",
+    "title": "Technicien(ne) de Maintenance Informatique itinérant(e) (H/F)",
+    "role": "support_it",
+    "group": "g9_elargi"
+  },
+  {
+    "source": "taxonomie v4 — revue mensuelle de 2026-11",
+    "title": "Gestionnaire de Parc Informatique - Services IT (H/F)",
+    "role": "support_it",
+    "group": "g9_elargi"
+  },
+  {
+    "source": "taxonomie v4 — revue mensuelle de 2026-11",
+    "title": "Technicien.ne Informatique (H/F)",
+    "role": "support_it",
+    "group": "g9_elargi"
+  },
+  {
+    "source": "taxonomie v4 — revue mensuelle de 2026-11",
+    "title": "Technicien.ne réseaux",
+    "role": "admin_sys_reseau",
+    "group": "g9_elargi"
   }
 ]
